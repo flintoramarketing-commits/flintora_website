@@ -27,7 +27,10 @@ const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function build(p: SeoProps) {
-  const title = p.path === '/' ? `${company.name} | Creative & Digital Studio. ${company.tagline}` : `${p.title} | ${company.name}`;
+  const title =
+    p.path === '/'
+      ? `${company.name} | Branding, Website & Digital Marketing Agency${company.address.city ? ` in ${company.address.city}` : ''}`
+      : `${p.title} | ${company.name}`;
   const url = absoluteUrl(p.path);
   const image = absoluteUrl(p.image ?? '/images/og/flintora-og.jpg');
   const meta: [string, string, string][] = [

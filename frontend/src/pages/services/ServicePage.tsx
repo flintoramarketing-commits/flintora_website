@@ -289,7 +289,7 @@ function Closing({ s }: { s: Service }) {
         <div className="shell relative grid gap-10 border-t border-white/10 py-[clamp(3rem,1.5rem+8vw,10rem)] lg:grid-cols-12 lg:items-end">
           <MaskReveal className="display t-lg lg:col-span-7" lines={['Ready when', 'you are.']} />
           <div className="lg:col-span-5">
-            <p className="text-soft">Tell us about your goals and we will reply with honest thoughts on how {s.name.toLowerCase()} could help.</p>
+            <p className="text-soft">Tell us about your goals and we’ll reply with honest thoughts on how {s.name.toLowerCase()} could help.</p>
             <CtaLink to={`/contact?service=${s.slug}`} className="mt-8">Start a project</CtaLink>
           </div>
         </div>

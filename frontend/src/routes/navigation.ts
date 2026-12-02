@@ -1,6 +1,7 @@
 export const primaryNav = [
   { label: 'Home', to: '/' },
   { label: 'Work', to: '/work' },
+  { label: 'Insights', to: '/insights' },
   { label: 'Process', to: '/process' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },

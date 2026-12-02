@@ -1,9 +1,14 @@
 // Company facts. Only verified information belongs here.
-// Contact channels come from build-time environment variables (see .env.example)
-// so nothing unverified is ever published by default.
+// Contact channels can be overridden with build-time environment variables (see .env.example).
 
 const env = import.meta.env;
 const clean = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
+const phones = (clean(env.VITE_CONTACT_PHONE) || '+91 96774 80202, +91 96775 80202')
+  .split(',')
+  .map((x) => x.trim())
+  .filter(Boolean);
+/** "+91 96774 80202" -> "tel:+919677480202" */
+export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`;
 
 export const company = {
   name: 'FLINTORA',
@@ -11,15 +16,17 @@ export const company = {
   tagline: 'Where Ideas Spark.',
   siteUrl: (clean(env.VITE_SITE_URL) || 'https://flintora.nexverrtech.com').replace(/\/$/, ''),
   summary:
-    'FLINTORA is a creative and digital studio. We shape brands, design and build websites and digital products, and run the marketing, content and automation that help them grow.',
+    'We’re FLINTORA, a small creative and digital studio. We help businesses look the part, get found online and grow, with brands, websites, marketing, content and smart automation built around the people they serve.',
   // Long-form description used for structured data and the About page "at a glance" block.
   description:
-    'FLINTORA is a creative and digital agency combining brand strategy, design, technology and marketing. The studio works across brand identity, website design and development, UI/UX, digital marketing, search engine optimisation, creative content, photography and video, AI-assisted business automation and digital transformation.',
+    'FLINTORA is a friendly creative and digital agency that brings together brand strategy, design, technology and marketing. The studio works across brand identity, website design and development, UI/UX, digital marketing, search engine optimisation, creative content, photography and video, AI-assisted business automation and digital transformation.',
   brandConcept:
     'The FLINTORA mark is a letter F drawn as a spark: an ignition point that stands for innovation, dynamic energy and forward momentum.',
   contact: {
-    email: clean(env.VITE_CONTACT_EMAIL),
-    phone: clean(env.VITE_CONTACT_PHONE),
+    email: clean(env.VITE_CONTACT_EMAIL) || 'flintoramarketing@gmail.com',
+    /** Main number (first in the list). */
+    phone: phones[0] ?? '',
+    phones,
     whatsapp: clean(env.VITE_WHATSAPP_NUMBER).replace(/\D/g, ''),
     enquiryUrl: clean(env.VITE_ENQUIRY_URL),
     /** Web3Forms access key: the contact form emails enquiries to the address registered with it. */
@@ -27,7 +34,7 @@ export const company = {
   },
   /** Local search signals (Google Business Profile and maps). All optional. */
   local: {
-    serviceArea: clean(env.VITE_SERVICE_AREA)
+    serviceArea: (clean(env.VITE_SERVICE_AREA) || 'Dharmapuri, Erode, Tiruppur, Tamil Nadu')
       .split(',')
       .map((x) => x.trim())
       .filter(Boolean),
@@ -39,18 +46,20 @@ export const company = {
       .map((x) => x.trim())
       .filter(Boolean),
     googleBusinessUrl: clean(env.VITE_GOOGLE_BUSINESS_URL),
-    mapsUrl: clean(env.VITE_GOOGLE_MAPS_URL),
+    mapsUrl:
+      clean(env.VITE_GOOGLE_MAPS_URL) ||
+      `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Sogathur, New Bus Stand, Dharmapuri 636809, Tamil Nadu')}`,
   },
   verification: {
     google: clean(env.VITE_GSC_VERIFICATION),
     bing: clean(env.VITE_BING_VERIFICATION),
   },
   address: {
-    street: clean(env.VITE_ADDRESS_STREET),
-    city: clean(env.VITE_ADDRESS_CITY),
-    region: clean(env.VITE_ADDRESS_REGION),
-    postcode: clean(env.VITE_ADDRESS_POSTCODE),
-    country: clean(env.VITE_ADDRESS_COUNTRY),
+    street: clean(env.VITE_ADDRESS_STREET) || 'Sogathur, opposite New Bus Stand',
+    city: clean(env.VITE_ADDRESS_CITY) || 'Dharmapuri',
+    region: clean(env.VITE_ADDRESS_REGION) || 'Tamil Nadu',
+    postcode: clean(env.VITE_ADDRESS_POSTCODE) || '636809',
+    country: clean(env.VITE_ADDRESS_COUNTRY) || 'India',
   },
   social: {
     Instagram: clean(env.VITE_SOCIAL_INSTAGRAM),
@@ -108,7 +117,7 @@ export const values = [
   },
   {
     title: 'Plain, honest work',
-    text: 'Clear proposals, realistic timelines and no inflated promises. If something will not work, we say so early.',
+    text: 'Clear proposals, realistic timelines and no inflated promises. If something won’t work, we say so early.',
   },
   {
     title: 'Made with people',

@@ -9,7 +9,7 @@ export default function NotFoundPage() {
   const { pathname } = useLocation();
   return (
     <>
-      <Seo path={pathname === '/404' ? '/404' : pathname} title="Page not found" description="The page you were looking for could not be found." noindex />
+      <Seo path={pathname === '/404' ? '/404' : pathname} title="Page not found" description="The page you were looking for couldn’t be found." noindex />
       <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-void pt-[var(--header-h)]">
         <EmberField density={0.6} />
         <FloatingStones preset="scatter" />

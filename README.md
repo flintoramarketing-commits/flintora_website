@@ -44,7 +44,20 @@ Node 22 or newer.
 
 ## Contact form (sends real emails)
 
-The Contact page form posts to [Web3Forms](https://web3forms.com) (free). Create an access key with the inbox that should receive enquiries and set `VITE_WEB3FORMS_KEY` as a build variable in Cloudflare. A success message is only shown when Web3Forms confirms delivery. Without a key, the form opens the visitor's email app addressed to `VITE_CONTACT_EMAIL`.
+The Contact page form sends enquiries through **[Resend](https://resend.com)** using a tiny Cloudflare Worker (`frontend/worker/index.ts`, route `POST /api/contact`). The API key stays on the server, never in the website code.
+
+**Set it up once (about 5 minutes):**
+
+1. Create a free Resend account (3,000 emails a month on the free plan) and copy an **API key** (API Keys → Create).
+2. In Cloudflare: **Workers & Pages → flintora → Settings → Variables and Secrets → Add**, type **Secret**, name `RESEND_API_KEY`, paste the key. Or from `frontend/`: `npx wrangler secret put RESEND_API_KEY`.
+3. Redeploy (push to GitHub). Enquiries now arrive at `CONTACT_TO` (default `flintoramarketing@gmail.com`, set in `wrangler.jsonc`), with **Reply** going straight to the visitor.
+
+Until you verify a domain, Resend's test sender (`onboarding@resend.dev`) can only deliver to the email that owns the Resend account, so sign up to Resend with **flintoramarketing@gmail.com**. To send from your own address and email visitors a "we got your message" confirmation:
+
+- Verify a domain in Resend (Domains → Add, then add the DNS records it shows in Cloudflare DNS).
+- Add plain-text variables `RESEND_FROM` = `FLINTORA <hello@your-domain>` and `SEND_CONFIRMATION` = `true`.
+
+**Fallbacks.** If the Worker isn't configured yet (no key) or you run `npm run dev` (no Worker locally), the form falls back to [Web3Forms](https://web3forms.com) when `VITE_WEB3FORMS_KEY` is set, and otherwise opens the visitor's email app. Success is only shown when a service confirms delivery. Spam protection: a hidden honeypot field, a minimum fill time and a same-site check.
 
 ## Search: SEO, GEO, AEO and Google Business
 

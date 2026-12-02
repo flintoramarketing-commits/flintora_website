@@ -10,12 +10,12 @@ export default function PrivacyPage() {
       <LegalLayout title="Privacy Policy" updated="25 November 2026" path="/privacy-policy">
         <p><em>This policy describes how this website works today. Please have it reviewed by a qualified adviser for the regions you operate in before launch, and update it if you add analytics or other services.</em></p>
         <h2>Summary</h2>
-        <p>This website does not have user accounts, does not use advertising or tracking cookies and does not send your form entries to a server. The project form runs entirely in your browser.</p>
-        <h2>Who we are</h2>
+        <p>This website doesn’t have user accounts, doesn’t use advertising or tracking cookies and doesn’t send your form entries to a server. The project form runs entirely in your browser.</p>
+        <h2>Who we’re</h2>
         <p>{company.name} operates this website.{company.contact.email && <> You can reach us at <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a>.</>}</p>
         <h2>Information you enter</h2>
         <ul>
-          <li><strong>Start a Project form.</strong> What you type stays in your browser. It is only shared if you choose to send it, for example by continuing to WhatsApp, opening an email or pasting it into an external form. From that point the privacy terms of that service also apply.</li>
+          <li><strong>Start a Project form.</strong> What you type stays in your browser. It’s only shared if you choose to send it, for example by continuing to WhatsApp, opening an email or pasting it into an external form. From that point the privacy terms of that service also apply.</li>
         </ul>
         <h2>Storage on your device</h2>
         <p>We use your browser’s local storage, not cookies, for a few conveniences:</p>
@@ -25,7 +25,7 @@ export default function PrivacyPage() {
         <h2>Hosting</h2>
         <p>Our hosting provider may keep standard server logs, such as IP address, browser type and the pages requested, for security and reliability.</p>
         <h2>Fonts and third parties</h2>
-        <p>Fonts and images are served from this website. We do not load third-party trackers. Links to other services, such as WhatsApp or social networks, are only followed if you click them.</p>
+        <p>Fonts and images are served from this website. We don’t load third-party trackers. Links to other services, such as WhatsApp or social networks, are only followed if you click them.</p>
         <h2>Your rights</h2>
         <p>If you have shared information with us, you can ask us to access, correct or delete it. {company.contact.email ? <>Email <a href={`mailto:${company.contact.email}`}>{company.contact.email}</a>.</> : <>Contact us through the channel you used to reach us.</>}</p>
         <h2>Changes</h2>

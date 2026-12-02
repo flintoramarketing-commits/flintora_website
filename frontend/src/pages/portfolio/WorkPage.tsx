@@ -10,7 +10,9 @@ import { VisualMedia } from '@/components/art/VisualMedia';
 import { projects, projectCategories, type ProjectCategory } from '@/data/projects';
 import { absoluteUrl } from '@/data/company';
 import { FloatingStones } from '@/components/common/FloatingStones';
+import { ClientWall } from '@/components/interactive/ClientWall';
 import { cn } from '@/utils/cn';
+import { clientsSchema } from '@/utils/schema';
 
 // Asymmetric rhythm: column spans and vertical offsets for an editorial, non-grid feel.
 const rhythm = [
@@ -41,6 +43,7 @@ export default function WorkPage() {
             name: 'FLINTORA selected works',
             itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(`/work/${p.slug}`), name: p.title })),
           },
+          ...[clientsSchema()].filter((x) => x !== null),
         ]}
       />
       <section className="relative overflow-hidden bg-void pb-12 pt-[calc(var(--header-h)+4rem)] md:pt-[calc(var(--header-h)+7rem)]">
@@ -120,6 +123,19 @@ export default function WorkPage() {
               </AnimatePresence>
             </div>
           )}
+        </div>
+      </section>
+
+      <section aria-labelledby="clients-title" className="section-y border-t border-white/10 bg-charcoal">
+        <div className="shell">
+          <div className="grid items-end gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <Eyebrow>The client wall</Eyebrow>
+              <h2 id="clients-title" className="display t-lg mt-6">Businesses we work with.</h2>
+            </div>
+            <p className="text-soft lg:col-span-5">Real businesses we're proud to work with. Tap a logo to find out more.</p>
+          </div>
+          <ClientWall className="mt-12" />
         </div>
       </section>
 

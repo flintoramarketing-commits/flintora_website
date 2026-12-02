@@ -21,7 +21,7 @@ export default function AboutPage() {
         path="/about"
         title="About Us"
         pageType="AboutPage"
-        description="Meet FLINTORA, a creative and digital studio. The philosophy, vision, mission and values behind our work."
+        description="Meet FLINTORA, a creative and digital studio in Dharmapuri, Tamil Nadu. The people, philosophy and values behind the brands and websites we build."
         breadcrumbs={crumbs}
         schema={team.map(personSchema)}
       />
@@ -73,12 +73,12 @@ export default function AboutPage() {
           <div>
             <Eyebrow n="02">Vision</Eyebrow>
             <MaskReveal className="display t-md mt-6 max-w-[16ch]" lines={['Brands that feel', 'as good as the', 'ideas behind them.']} />
-            <p className="mt-6 max-w-md text-soft">Thoughtful design should not be reserved for the biggest budgets. Growing businesses deserve to look and behave like the best in their field.</p>
+            <p className="mt-6 max-w-md text-soft">Thoughtful design shouldn’t be reserved for the biggest budgets. Growing businesses deserve to look and behave like the best in their field.</p>
           </div>
           <div className="md:mt-32">
             <Eyebrow n="03">Mission</Eyebrow>
             <MaskReveal className="display t-md mt-6 max-w-[16ch]" lines={['Strike the spark,', 'then keep it', 'burning.']} />
-            <p className="mt-6 max-w-md text-soft">Combine human imagination, careful craft and modern technology to deliver work that is beautiful, useful and measurable.</p>
+            <p className="mt-6 max-w-md text-soft">Combine human imagination, careful craft and modern technology to deliver work that’s beautiful, useful and measurable.</p>
           </div>
         </div>
       </section>
@@ -104,7 +104,7 @@ export default function AboutPage() {
       <section className="relative overflow-hidden bg-charcoal">
         <EmberField density={0.6} />
         <div className="shell relative py-[clamp(3.5rem,2rem+8vw,10rem)]">
-          <MaskReveal className="display t-xl max-w-[13ch]" lines={['Let us build', 'something', 'together.']} accent={[2]} />
+          <MaskReveal className="display t-xl max-w-[13ch]" lines={["Let's build", 'something', 'together.']} accent={[2]} />
           <div className="mt-10 flex flex-wrap gap-4">
             <CtaLink to="/contact" size="lg">Start a project</CtaLink>
             <CtaLink to="/process" variant="ghost" size="lg">How we work</CtaLink>

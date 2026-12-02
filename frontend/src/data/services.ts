@@ -49,13 +49,13 @@ export const services: Service[] = [
       'Your business has grown, but the brand still describes who you were at the start.',
       'Every new piece of material looks slightly different, because there are no real rules.',
       'You struggle to explain in one sentence why a customer should choose you.',
-      'You are launching something new and need it to look established from day one.',
+      'You’re launching something new and need it to look established from day one.',
     ],
     approach: [
       { title: 'Strategy first', text: 'Workshops and interviews to agree on audience, positioning, personality and the promise the brand must keep.' },
       { title: 'One clear idea', text: 'Every identity we design grows from a single concept, the way the FLINTORA F grows from the idea of a spark.' },
       { title: 'Systems, not just logos', text: 'Colour, type, layout, imagery and motion designed together so the identity stays recognisable at any size.' },
-      { title: 'Tested in the real world', text: 'We apply the identity to real touchpoints before it is final, from business cards to social posts and signage.' },
+      { title: 'Tested in the real world', text: 'We apply the identity to real touchpoints before it’s final, from business cards to social posts and signage.' },
     ],
     deliverables: [
       'Brand strategy and positioning document',
@@ -91,12 +91,12 @@ export const services: Service[] = [
     metaDescription:
       'Custom website design and development by FLINTORA. Fast, accessible, SEO-ready websites and landing pages with bespoke art direction and motion.',
     intro:
-      'Your website is often the first proof that you are as good as you say. We design and build sites that load quickly, read beautifully and make the next step obvious, without falling back on templates that look like everyone else.',
+      'Your website is often the first proof that you’re as good as you say. We design and build sites that load quickly, read beautifully and make the next step obvious, without falling back on templates that look like everyone else.',
     problems: [
       'Your site looks dated and no longer reflects the quality of your work.',
-      'It is slow, hard to update or breaks on phones.',
+      'It’s slow, hard to update or breaks on phones.',
       'Visitors arrive but rarely enquire, buy or book.',
-      'You are not sure whether to rebuild, redesign or simply fix what you have.',
+      'You aren’t sure whether to rebuild, redesign or simply fix what you have.',
     ],
     approach: [
       { title: 'Story before screens', text: 'We plan what each page must say and do before a single layout is drawn.' },
@@ -119,8 +119,8 @@ export const services: Service[] = [
       { title: 'Launch', text: 'Redirects, performance checks, analytics and a calm go-live.' },
     ],
     faqs: [
-      { q: 'Which platforms do you build on?', a: 'We choose per project. That may be a modern framework such as React, a headless CMS, Shopify or WordPress. We will explain the trade-offs before you decide.' },
-      { q: 'Will a redesign hurt our search rankings?', a: 'Not if it is planned properly. We map existing URLs, set up redirects and keep the content that already performs.' },
+      { q: 'Which platforms do you build on?', a: 'We choose per project. That may be a modern framework such as React, a headless CMS, Shopify or WordPress. We’ll explain the trade-offs before you decide.' },
+      { q: 'Will a redesign hurt our search rankings?', a: 'Not if it’s planned properly. We map existing URLs, set up redirects and keep the content that already performs.' },
       { q: 'Can our team update the site after launch?', a: 'Yes. We set up the editing workflow that suits your team and walk you through it.' },
     ],
     categories: ['Websites', 'Technology'],
@@ -140,7 +140,7 @@ export const services: Service[] = [
     intro:
       'Good interfaces disappear. People simply get what they came for. We study how your users think, then design flows, screens and systems that make complex tasks feel natural.',
     problems: [
-      'Users drop off at the same steps and you do not know why.',
+      'Users drop off at the same steps and you don’t know why.',
       'Your product has grown feature by feature and now feels inconsistent.',
       'Developers keep rebuilding the same components in slightly different ways.',
       'You need to validate an idea before committing to full development.',
@@ -187,7 +187,7 @@ export const services: Service[] = [
     intro:
       'Marketing works when every channel pulls in the same direction. We plan campaigns around one goal, connect the creative and the media, and report what actually happened, good or bad.',
     problems: [
-      'You are spending on ads but cannot tell what is working.',
+      'You’re spending on ads but can’t tell what is working.',
       'Each channel is run separately, with different messages and no shared plan.',
       'Your campaigns look generic next to competitors.',
       'You have traffic but very few enquiries or sales.',
@@ -215,7 +215,7 @@ export const services: Service[] = [
     faqs: [
       { q: 'Do you guarantee results?', a: 'No honest agency can guarantee outcomes from advertising. We commit to a clear plan, careful execution and transparent reporting.' },
       { q: 'Do we keep ownership of our ad accounts?', a: 'Always. Campaigns run in accounts you own, so your data stays with your business.' },
-      { q: 'What budget do we need?', a: 'It depends on your market and goals. We will tell you if a budget is too small to learn anything useful and suggest a sharper starting test.' },
+      { q: 'What budget do we need?', a: 'It depends on your market and goals. We’ll tell you if a budget is too small to learn anything useful and suggest a sharper starting test.' },
     ],
     categories: ['Marketing', 'Creative Campaigns'],
     layout: 'stacked',
@@ -226,7 +226,7 @@ export const services: Service[] = [
     slug: 'search-engine-optimization',
     n: '05',
     name: 'Search Engine Optimization',
-    short: 'Technical, content and local SEO that helps the right people find you when they are actively looking.',
+    short: 'Technical, content and local SEO that helps the right people find you when they’re actively looking.',
     headline: ['Found by the', 'right people.'],
     metaTitle: 'Search Engine Optimization (SEO)',
     metaDescription:
@@ -235,9 +235,9 @@ export const services: Service[] = [
       'Search is where intent lives. People typing a question are already halfway to a decision. We make sure your site is technically sound, genuinely useful and clearly understood by search engines.',
     problems: [
       'Competitors appear for the searches that matter to you.',
-      'Your site has technical issues you cannot see but search engines can.',
+      'Your site has technical issues you can’t see but search engines can.',
       'You publish content, but it rarely brings in visitors.',
-      'Local customers cannot find you on maps or in nearby searches.',
+      'Local customers can’t find you on maps or in nearby searches.',
     ],
     approach: [
       { title: 'Technical foundation', text: 'Crawlability, indexation, speed, structured data and site architecture, audited and fixed.' },
@@ -309,7 +309,7 @@ export const services: Service[] = [
     faqs: [
       { q: 'Do you write the copy as well as design?', a: 'Yes. Design and words are developed together so they support each other.' },
       { q: 'Can you produce content on a monthly basis?', a: 'Yes. Many clients work with us on an ongoing content calendar.' },
-      { q: 'Do you use AI-generated imagery?', a: 'Only where it is appropriate and clearly agreed with you. We never pass generated material off as real photography.' },
+      { q: 'Do you use AI-generated imagery?', a: 'Only where it’s appropriate and clearly agreed with you. We never pass generated material off as real photography.' },
     ],
     categories: ['Creative Campaigns', 'Branding', 'Marketing'],
     layout: 'fullbleed',
@@ -330,8 +330,8 @@ export const services: Service[] = [
     problems: [
       'Your website and social channels rely on stock imagery.',
       'Product photos are inconsistent across your catalogue.',
-      'You need video content but do not know where to start.',
-      'Your imagery does not match the quality of what you offer.',
+      'You need video content but don’t know where to start.',
+      'Your imagery doesn’t match the quality of what you offer.',
     ],
     approach: [
       { title: 'Planned like a campaign', text: 'Shot lists, mood boards and schedules agreed before the shoot.' },
@@ -376,8 +376,8 @@ export const services: Service[] = [
       'Most teams lose hours every week to copying, chasing and re-typing. We map those workflows, automate the repetitive parts and introduce AI tools carefully, with people kept in charge of the decisions that matter.',
     problems: [
       'Your team spends hours on manual data entry and follow-ups.',
-      'Tools do not talk to each other, so information gets lost.',
-      'You are curious about AI but unsure what is useful and what is hype.',
+      'Tools don’t talk to each other, so information gets lost.',
+      'You’re curious about AI but unsure what is useful and what is hype.',
       'Leads and enquiries slip through the cracks.',
     ],
     approach: [
@@ -420,10 +420,10 @@ export const services: Service[] = [
     metaDescription:
       'Digital transformation consulting by FLINTORA: digital strategy, customer journeys, technology roadmaps and phased change for growing businesses.',
     intro:
-      'Transformation does not have to mean a disruptive overhaul. We look at your business as a whole, from how customers discover you to how work gets done inside, and plan practical steps that compound.',
+      'Transformation doesn’t have to mean a disruptive overhaul. We look at your business as a whole, from how customers discover you to how work gets done inside, and plan practical steps that compound.',
     problems: [
       'Your business runs on spreadsheets, paper and memory.',
-      'Customers expect to find, buy and book online, and you are not there yet.',
+      'Customers expect to find, buy and book online, and you aren’t there yet.',
       'You have tried several tools, but nothing feels joined up.',
       'You know change is needed but not where to begin.',
     ],
@@ -442,7 +442,7 @@ export const services: Service[] = [
       'Change and training plan',
     ],
     method: [
-      { title: 'Assess', text: 'Where you are today across brand, digital and operations.' },
+      { title: 'Assess', text: 'Where you’re today across brand, digital and operations.' },
       { title: 'Envision', text: 'Where you want to be in one to three years.' },
       { title: 'Roadmap', text: 'Prioritised phases with owners and budgets.' },
       { title: 'Deliver', text: 'Each phase designed, built and adopted.' },
@@ -450,7 +450,7 @@ export const services: Service[] = [
     faqs: [
       { q: 'Is this only for large companies?', a: 'No. Small and mid-sized businesses often benefit most, because a few well-chosen changes make a visible difference quickly.' },
       { q: 'Do you implement or only advise?', a: 'Both. We can deliver the design, web and automation work ourselves or support your chosen partners.' },
-      { q: 'Where do we start?', a: 'Usually with a short assessment of where you are today across brand, digital and operations. Start a project and we will suggest the first step.' },
+      { q: 'Where do we start?', a: 'Usually with a short assessment of where you’re today across brand, digital and operations. Start a project and we’ll suggest the first step.' },
     ],
     categories: ['Technology', 'Websites'],
     layout: 'split',

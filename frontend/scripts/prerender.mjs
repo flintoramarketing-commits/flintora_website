@@ -18,7 +18,7 @@ async function findEntry() {
   if (hit) return join(assets, hit);
   throw new Error('Server bundle not found in dist-ssr. Did `vite build --ssr src/entry-server.tsx --outDir dist-ssr` run?');
 }
-const { render, staticPaths, llmsTxt, siteUrl } = await import(pathToFileURL(await findEntry()).href);
+const { render, staticPaths, llmsTxt, siteUrl, lastmod = {} } = await import(pathToFileURL(await findEntry()).href);
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const page = (html, head) =>
@@ -38,12 +38,24 @@ for (const url of [...staticPaths, '/404']) {
   count++;
 }
 
+// Permanent (301) redirects from trailing-slash and .html variants to the clean URL, so search
+// engines see one address per page (the host's own fallback uses a temporary 307).
+const redirectsFile = join(dist, '_redirects');
+const existing = existsSync(redirectsFile) ? await readFile(redirectsFile, 'utf8') : '';
+const extra = staticPaths
+  .filter((p) => p !== '/')
+  .flatMap((p) => [`${p}/ ${p} 301`, `${p}.html ${p} 301`]);
+await writeFile(redirectsFile, `${existing.trimEnd()}
+/index.html / 301
+${extra.join('\n')}
+`);
+
 const today = new Date().toISOString().slice(0, 10);
 const loc = (p) => `${siteUrl}${p === '/' ? '/' : p}`;
 await writeFile(
   join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${staticPaths
-    .map((p) => `  <url><loc>${loc(p)}</loc><lastmod>${today}</lastmod></url>`)
+    .map((p) => `  <url><loc>${loc(p)}</loc><lastmod>${lastmod[p] ?? today}</lastmod></url>`)
     .join('\n')}\n</urlset>\n`,
 );
 await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);

@@ -3,7 +3,7 @@ import { NavLink, useLocation } from 'react-router';
 import { Logo } from '@/components/common/Logo';
 import { CtaLink } from '@/components/common/CtaLink';
 import { MobileDrawer } from './MobileDrawer';
-import { primaryNav, toolsNav } from '@/routes/navigation';
+import { primaryNav } from '@/routes/navigation';
 import { cn } from '@/utils/cn';
 
 const linkCls = ({ isActive }: { isActive: boolean }) =>
@@ -36,8 +36,8 @@ export function Header() {
     setOpen(false);
   }, [pathname]);
 
-  // Order: Home, Work, Process, About, Creative Universe, Contact
-  const desktopNav = [...primaryNav.slice(0, 4), ...toolsNav, primaryNav[4]];
+  // Creative Universe is reached from the home page and footer, not the header.
+  const desktopNav = primaryNav;
 
   return (
     <>
@@ -52,7 +52,7 @@ export function Header() {
         <div className="shell flex h-[var(--header-h)] items-center gap-8">
           <Logo className="relative z-[2]" />
           <nav aria-label="Main" className="ml-auto hidden lg:block">
-            <ul className="flex items-center gap-8 text-[0.9rem]">
+            <ul className="flex items-center gap-5 whitespace-nowrap text-[0.88rem] xl:gap-8 xl:text-[0.9rem]">
               {desktopNav.map((item) => (
                 <li key={item.to}>
                   <NavLink to={item.to} end={item.to === '/'} className={linkCls}>{item.label}</NavLink>
@@ -60,7 +60,7 @@ export function Header() {
               ))}
             </ul>
           </nav>
-          <div className="hidden lg:block">
+          <div className="hidden whitespace-nowrap lg:block">
             <CtaLink to="/contact" size="sm">Start a project</CtaLink>
           </div>
           <button

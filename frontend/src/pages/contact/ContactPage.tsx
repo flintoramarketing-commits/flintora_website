@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -9,16 +9,19 @@ import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { Lines } from '@/components/common/Display';
 import { StockPhoto } from '@/components/common/StockPhoto';
 import { Button } from '@/components/ui/button';
-import { company, socialLinks, addressLines } from '@/data/company';
+import { company, socialLinks, addressLines, telHref } from '@/data/company';
 import { services, getService } from '@/data/services';
 import { FloatingStones } from '@/components/common/FloatingStones';
 import { cn } from '@/utils/cn';
 
 /*
  * Contact / Start a project.
- * With VITE_WEB3FORMS_KEY set, the form emails the enquiry directly (Web3Forms delivers it to the
- * inbox registered with the key). Success is only shown when the service confirms delivery.
- * Without a key, the form opens the visitor's email app addressed to VITE_CONTACT_EMAIL.
+ * Sending, in order of preference:
+ *   1. POST /api/contact: our Cloudflare Worker emails the enquiry through Resend (worker/index.ts).
+ *   2. Web3Forms, when VITE_WEB3FORMS_KEY is set.
+ *   3. The visitor's own email app (mailto), addressed to the studio email.
+ * If the Worker isn't set up yet (no RESEND_API_KEY, or local dev), it quietly falls through.
+ * Success is only shown when a service confirms delivery.
  */
 
 const schema = z.object({
@@ -29,7 +32,7 @@ const schema = z.object({
     .trim()
     .refine((v) => v === '' || /^[+\d][\d\s()-]{6,}$/.test(v), 'Please enter a valid phone number, or leave it empty.'),
   service: z.string(),
-  message: z.string().trim().min(10, 'A sentence or two helps us reply usefully.').max(4000),
+  message: z.string().trim().min(10, 'A sentence or two helps us give you a proper answer.').max(4000),
   botcheck: z.string().optional(),
 });
 type FormValues = z.infer<typeof schema>;
@@ -44,7 +47,12 @@ export default function ContactPage() {
   const crumbs = [{ name: 'Contact', path: '/contact' }];
   const [params] = useSearchParams();
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error' | 'mailto'>('idle');
-  const canSend = Boolean(company.contact.formKey);
+  const canSend = true; // the Worker endpoint is always tried first
+  const hasWeb3 = Boolean(company.contact.formKey);
+  const openedAt = useRef(0);
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
   const canMail = Boolean(company.contact.email);
 
   const { register, handleSubmit, setValue, reset, formState } = useForm<FormValues>({
@@ -64,8 +72,40 @@ export default function ContactPage() {
   const onSubmit = async (v: FormValues) => {
     if (v.botcheck) return; // spam trap
     const serviceName = getService(v.service)?.name ?? 'Not sure yet';
-    if (canSend) {
-      setStatus('sending');
+    setStatus('sending');
+
+    // 1. Our own endpoint (Resend)
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: v.name,
+          email: v.email,
+          phone: v.phone,
+          service: serviceName,
+          message: v.message,
+          botcheck: v.botcheck,
+          elapsed: openedAt.current ? Date.now() - openedAt.current : 0,
+        }),
+      });
+      const json = await res.json().catch(() => null);
+      if (res.ok && json?.ok) {
+        setStatus('sent');
+        reset();
+        return;
+      }
+      // A real delivery failure from a configured endpoint: tell the visitor rather than guess.
+      if (json && (res.status === 502 || res.status === 422)) {
+        setStatus('error');
+        return;
+      }
+    } catch {
+      /* network error or no endpoint: fall through */
+    }
+
+    // 2. Web3Forms
+    if (hasWeb3) {
       try {
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
@@ -90,16 +130,19 @@ export default function ContactPage() {
       }
       return;
     }
+    // 3. The visitor's email app
     if (canMail) {
       const body = `Name: ${v.name}\nEmail: ${v.email}\nPhone: ${v.phone || '-'}\nService: ${serviceName}\n\n${v.message}`;
       window.location.href = `mailto:${company.contact.email}?subject=${encodeURIComponent(`Project enquiry from ${v.name}`)}&body=${encodeURIComponent(body)}`;
       setStatus('mailto');
+      return;
     }
+    setStatus('error');
   };
 
   const channels = [
     company.contact.email && { icon: Mail, label: 'Email', value: company.contact.email, href: `mailto:${company.contact.email}` },
-    company.contact.phone && { icon: Phone, label: 'Phone', value: company.contact.phone, href: `tel:${company.contact.phone.replace(/[^\d+]/g, '')}` },
+    ...company.contact.phones.map((p, i) => ({ icon: Phone, label: company.contact.phones.length > 1 ? `Phone ${i + 1}` : 'Phone', value: p, href: telHref(p) })),
     company.contact.whatsapp && { icon: MessageCircle, label: 'WhatsApp', value: 'Message us', href: `https://wa.me/${company.contact.whatsapp}`, external: true },
   ].filter(Boolean) as { icon: typeof Mail; label: string; value: string; href: string; external?: boolean }[];
 
@@ -109,7 +152,7 @@ export default function ContactPage() {
         path="/contact"
         title="Contact & Start a Project"
         pageType="ContactPage"
-        description="Start a project with FLINTORA. Tell us about your brand, website, marketing or digital idea and we will get back to you."
+        description="Start a project with FLINTORA in Dharmapuri. Call +91 96774 80202, email flintoramarketing@gmail.com or send us your brand, website or marketing idea."
         breadcrumbs={crumbs}
       />
       <section className="relative overflow-hidden bg-void pb-[clamp(3.5rem,2rem+6vw,8rem)] pt-[calc(var(--header-h)+2.5rem)] md:pt-[calc(var(--header-h)+5rem)]">
@@ -121,7 +164,7 @@ export default function ContactPage() {
             <Lines lines={['Start a', 'project.']} accent={[1]} />
           </h1>
           <p className="hero-fade t-lead mt-6 max-w-[48ch] text-soft" style={{ ['--d' as string]: '0.4s' }}>
-            Tell us about your idea, your goals and your timeline. We read every message personally and will get back to you.
+            Tell us a little about your idea, what you’re hoping for and when you need it. A real person reads every message, and we’ll get back to you soon.
           </p>
 
           <div className="mt-12 grid gap-12 lg:grid-cols-12">
@@ -129,8 +172,8 @@ export default function ContactPage() {
               {status === 'sent' ? (
                 <div role="status" className="rounded-[1.25rem] border border-spark/40 bg-spark/10 p-8">
                   <CheckCircle2 aria-hidden className="size-8 text-spark" />
-                  <h2 className="mt-4 text-2xl font-semibold">Thank you. Your message has been sent.</h2>
-                  <p className="mt-2 text-soft">We will be in touch soon.</p>
+                  <h2 className="mt-4 text-2xl font-semibold">Thanks! Your message is on its way.</h2>
+                  <p className="mt-2 text-soft">We’ll read it properly and get back to you soon. Prefer to talk? Give us a call any time.</p>
                   <Button type="button" variant="ghost" size="sm" className="mt-6" onClick={() => setStatus('idle')}>
                     <span className="relative z-10">Send another message</span>
                   </Button>
@@ -177,10 +220,10 @@ export default function ContactPage() {
                   <p role="status" className="min-h-6 text-[0.92rem]">
                     {status === 'error' && (
                       <span className="text-red-300">
-                        Sorry, the message could not be sent.{canMail ? <> Please email us at <a className="underline" href={`mailto:${company.contact.email}`}>{company.contact.email}</a>.</> : ' Please try again in a moment.'}
+                        Sorry, the message couldn’t be sent.{canMail ? <> Please email us at <a className="underline" href={`mailto:${company.contact.email}`}>{company.contact.email}</a>.</> : ' Please try again in a moment.'}
                       </span>
                     )}
-                    {status === 'mailto' && <span className="text-flare">Your email app should open with the message ready. It is sent when you press send there.</span>}
+                    {status === 'mailto' && <span className="text-flare">Your email app should open with the message ready. It’s sent when you press send there.</span>}
                     {!canSend && !canMail && <span className="text-muted">The contact form is being set up. Please check back shortly.</span>}
                   </p>
                 </form>

@@ -21,7 +21,7 @@ const faqs = [
   { q: 'Can we hire FLINTORA for just one service?', a: 'Yes. Many projects start with a single discipline, such as a brand identity or a website. Others combine several under one creative direction.' },
   { q: 'How do you decide which services a project needs?', a: 'We start with your goals, not our service list. A short discovery conversation usually makes the right mix obvious.' },
   { q: 'Do you work with existing in-house teams?', a: 'Yes. We can lead, support or fill specific gaps, and we hand over files and documentation your team can use.' },
-  { q: 'Where are you based and who do you work with?', a: 'We work with clients remotely and in person. Get in touch with your location and project and we will tell you how we can work together.' },
+  { q: 'Where are you based and who do you work with?', a: 'We work with clients remotely and in person. Get in touch with your location and project and we’ll tell you how we can work together.' },
 ];
 
 /** Index rows with a preview that follows the cursor on desktop. */

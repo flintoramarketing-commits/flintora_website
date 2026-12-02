@@ -130,7 +130,7 @@ export default function CaseStudyPage() {
             <div role="note" className="mt-10 flex gap-4 rounded-[1rem] border border-flare/30 bg-flare/[0.06] p-6 text-[0.95rem]">
               <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-flare" />
               <p className="text-soft">
-                <strong className="font-semibold text-white">This is a concept study.</strong> {p.title} is a fictional brand created by FLINTORA to explore an idea. It is not a client commission, and no results are claimed.
+                <strong className="font-semibold text-white">This is a concept study.</strong> {p.title} is a fictional brand created by FLINTORA to explore an idea. It isn’t a client commission, and no results are claimed.
               </p>
             </div>
           )}

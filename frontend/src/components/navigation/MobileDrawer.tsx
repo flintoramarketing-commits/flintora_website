@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { Link, NavLink } from 'react-router';
-import { primaryNav, toolsNav } from '@/routes/navigation';
-import { company, socialLinks } from '@/data/company';
+import { NavLink } from 'react-router';
+import { primaryNav } from '@/routes/navigation';
+import { company, socialLinks, telHref } from '@/data/company';
 import { CtaLink } from '@/components/common/CtaLink';
 import { useLenis } from '@/components/layout/SmoothScroll';
 import { cn } from '@/utils/cn';
@@ -74,21 +74,13 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
                   </li>
                 ))}
               </ul>
-              <ul className="mt-8 space-y-1">
-                {toolsNav.map((t) => (
-                  <li key={t.to}>
-                    <Link to={t.to} onClick={onClose} className="block py-2 text-lg text-soft hover:text-white">
-                      {t.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
             </nav>
             <div className="mt-10">
               <CtaLink to="/contact" magnetic={false}>Start a project</CtaLink>
             </div>
             <div className="mt-auto pt-12 text-sm text-muted">
               {company.contact.email && <a className="block text-soft" href={`mailto:${company.contact.email}`}>{company.contact.email}</a>}
+              {company.contact.phones.map((p) => <a key={p} className="mt-1 block text-soft" href={telHref(p)}>{p}</a>)}
               {socialLinks.length > 0 && (
                 <ul className="mt-3 flex flex-wrap gap-5">
                   {socialLinks.map((s) => (

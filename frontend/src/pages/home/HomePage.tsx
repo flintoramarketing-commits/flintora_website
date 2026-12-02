@@ -14,7 +14,8 @@ import { Picture } from '@/components/common/Picture';
 import { Faq } from '@/components/common/Faq';
 import { TechOrbit } from '@/components/interactive/TechOrbit';
 import { SolarSystem } from '@/components/interactive/SolarSystem';
-import { faqSchema } from '@/utils/schema';
+import { ClientWall } from '@/components/interactive/ClientWall';
+import { clientsSchema, faqSchema } from '@/utils/schema';
 import { EmberField } from '@/components/interactive/EmberField';
 import { stages } from '@/data/process';
 import { company, industries, values } from '@/data/company';
@@ -61,13 +62,13 @@ function Philosophy() {
           </div>
           <Reveal className="grid content-start gap-8 lg:col-span-6 lg:col-start-7 md:grid-cols-2" stagger={0.12}>
             <p className="t-lead md:col-span-2">
-              Flint does nothing on its own. Struck at the right angle, it throws a spark that can light something much bigger. That moment is the idea behind our name, and behind the way we work.
+              A piece of flint just sits there. Strike it the right way and it throws a spark big enough to start a fire. That little moment is where our name comes from, and it’s how we like to work.
             </p>
             <p className="text-ink/70 max-md:hidden">
-              We begin every project by looking for the angle: the insight, the story or the small detail that makes a brand impossible to confuse with anyone else.
+              Every project starts with us looking for that angle: the story, the insight or the small detail that makes your business unmistakably yours.
             </p>
             <p className="text-ink/70 max-md:hidden">
-              Then we craft it with care across identity, digital products, campaigns and content, so the spark carries all the way to the people you want to reach.
+              Then we carry it through everything you put out there, from your logo and website to your ads and posts, so it reaches the people who matter to you.
             </p>
             <div className="md:col-span-2">
               <CtaLink to="/about" variant="outlineDark">How we think</CtaLink>
@@ -91,7 +92,7 @@ function Universe() {
             <MaskReveal id="universe-title" className="display t-lg mt-6" lines={['One spark.', 'Many disciplines.']} accent={[0]} />
           </div>
           <Reveal className="lg:col-span-5">
-            <p className="text-soft">Nine disciplines orbit the same idea. Hover or tap a planet to explore it, and select it again to open its page.</p>
+            <p className="text-soft">Everything we do circles one idea. Hover or tap a planet to have a look, and tap again to read more.</p>
             <Link to="/creative-universe" className="link-line mt-4 inline-block font-semibold text-spark">Enter the Creative Universe</Link>
           </Reveal>
         </div>
@@ -101,7 +102,27 @@ function Universe() {
   );
 }
 
-/* ---------- 03 Industries ---------- */
+/* ---------- 03 Clients ---------- */
+function Clients() {
+  return (
+    <section id="clients" aria-labelledby="clients-title" className="section-y relative bg-charcoal">
+      <div className="shell">
+        <div className="grid items-end gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <Eyebrow n="03">Our clients</Eyebrow>
+            <MaskReveal id="clients-title" className="display t-lg mt-6" lines={['People who', 'trusted the spark.']} accent={[1]} />
+          </div>
+          <Reveal as="p" className="text-soft lg:col-span-5">
+            Local businesses that trusted us with their brand. Tap a logo to find out more about them.
+          </Reveal>
+        </div>
+        <ClientWall className="mt-12" />
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 04 Industries ---------- */
 const industryIcons: Record<string, LucideIcon> = {
   'Retail and D2C': ShoppingBag,
   'Fashion and apparel': Shirt,
@@ -122,10 +143,10 @@ function Industries() {
     <section aria-labelledby="industries-title" className="section-y bg-void">
       <div className="shell">
         <div className="mx-auto max-w-3xl text-center">
-          <Eyebrow n="03" className="justify-center">Industries</Eyebrow>
+          <Eyebrow n="04" className="justify-center">Industries</Eyebrow>
           <MaskReveal id="industries-title" className="display t-lg mt-6" lines={['Branding and digital', 'for every industry.']} accent={[1]} />
           <Reveal as="p" className="mx-auto mt-6 max-w-[52ch] text-soft">
-            From a neighbourhood restaurant to a growing manufacturer, we shape brands, websites and campaigns that fit how each industry really sells.
+            Whether you run a neighbourhood restaurant or a growing factory, we’ll shape a brand, website and campaign that fits how your customers actually buy.
           </Reveal>
         </div>
         <Reveal as="ul" className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4" stagger={0.04}>
@@ -155,10 +176,10 @@ function TechStack() {
     <section aria-labelledby="stack-title" className="section-y relative overflow-hidden bg-charcoal">
       <div className="shell grid items-center gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <Eyebrow n="04">Our tech stack</Eyebrow>
+          <Eyebrow n="05">Our tech stack</Eyebrow>
           <MaskReveal id="stack-title" className="display t-lg mt-6" lines={['Tools that', 'power the', 'spark.']} accent={[2]} />
           <Reveal as="p" className="mt-6 max-w-md text-soft">
-            We design, build and grow with a modern, proven stack. Design and production at the core, engineering around it, and the growth platforms that put the work in front of people.
+            We use tools we trust and know inside out: design apps for the look, solid code for the build, and the ad and analytics platforms that get your work seen.
           </Reveal>
           <Reveal as="ul" className="mt-8 space-y-3 text-[0.95rem]" stagger={0.06}>
             {[
@@ -188,7 +209,7 @@ const homeFaqs = [
   { q: 'Which industries do you work with?', a: 'Retail and D2C, fashion, food and hospitality, real estate, construction, manufacturing, education, healthcare, technology, professional services, logistics and non-profits, among others.' },
   { q: 'How long does a website or brand identity take?', a: 'A focused brand identity usually takes six to ten weeks, and a custom website eight to fourteen. We agree a timeline with you before any work begins.' },
   { q: 'Do you only build websites, or also market them?', a: 'Both. We can design and build your site, then help it get found and grow through SEO, paid campaigns, social media and content.' },
-  { q: 'How do I start a project with FLINTORA?', a: 'Use the form on our Contact page. Tell us what you want to achieve and we will get back to you to talk it through.' },
+  { q: 'How do I start a project with FLINTORA?', a: 'Use the form on our Contact page. Tell us what you want to achieve and we’ll get back to you to talk it through.' },
 ];
 
 function HomeFaq() {
@@ -225,9 +246,9 @@ function ProcessTimeline() {
       <div className="shell grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
-            <Eyebrow n="05">Process</Eyebrow>
+            <Eyebrow n="06">Process</Eyebrow>
             <MaskReveal id="process-title" className="display mt-6 text-[clamp(2rem,1rem+3.2vw,4rem)]" lines={['Great work', 'comes from', 'great', 'thinking.']} accent={[3]} />
-            <p className="mt-8 max-w-sm text-soft">Eight stages, from the first conversation to a confident handover. You always know where we are and what comes next.</p>
+            <p className="mt-8 max-w-sm text-soft">Eight simple steps, from our first chat to the day we hand everything over. You’ll always know where things stand and what’s coming next.</p>
             <CtaLink to="/process" variant="ghost" className="mt-10">Our process in detail</CtaLink>
           </div>
         </div>
@@ -263,7 +284,7 @@ function AboutPreview() {
           <p className="mt-4 text-[0.8rem] text-muted max-md:hidden">Our own identity in use. From the FLINTORA brand book.</p>
         </div>
         <div className="lg:col-span-5 lg:col-start-8">
-          <Eyebrow n="06">About</Eyebrow>
+          <Eyebrow n="07">About</Eyebrow>
           <MaskReveal id="about-title" className="display t-lg mt-6" lines={['Creativity with', 'a clear purpose.']} />
           <p className="mt-8 text-soft">{company.summary}</p>
           <Reveal as="ul" className="mt-10 space-y-5 border-t border-white/10 pt-8 max-md:hidden" stagger={0.1}>
@@ -291,7 +312,7 @@ function FinalCta() {
         <Eyebrow className="justify-center">Start a conversation</Eyebrow>
         <MaskReveal id="cta-title" className="display t-xl mx-auto mt-8 max-w-[14ch]" lines={['Have something', 'in mind?']} />
         <Reveal>
-          <p className="t-lead mx-auto mt-8 max-w-[36ch] text-soft">Let&rsquo;s turn your next idea into something extraordinary.</p>
+          <p className="t-lead mx-auto mt-8 max-w-[36ch] text-soft">Tell us what you’re dreaming up. We’ll help you make it real.</p>
           <div className="mt-12 flex justify-center">
             <CtaLink to="/contact" size="lg">Start a Conversation</CtaLink>
           </div>
@@ -307,12 +328,13 @@ export default function HomePage() {
       <Seo
         path="/"
         title="Home"
-        description="FLINTORA is a creative and digital studio: brand identity, websites, UI/UX, digital marketing, SEO, content, photography and automation. Where Ideas Spark."
-        schema={[faqSchema(homeFaqs)]}
+        description="FLINTORA is a branding, website design and digital marketing studio in Dharmapuri, Tamil Nadu. Logos, websites, SEO, social media, photography and automation for growing businesses."
+        schema={[faqSchema(homeFaqs), clientsSchema()].filter((x) => x !== null)}
       />
       <Hero />
       <Philosophy />
       <Universe />
+      <Clients />
       <Industries />
       <TechStack />
       {/* Selected Works is hidden on the home page. To restore it: import { SelectedWorks } from './SelectedWorks' and render <SelectedWorks /> here. */}

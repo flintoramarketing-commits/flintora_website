@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { ArrowUp } from 'lucide-react';
 import { SparkMark } from '@/components/common/SparkMark';
-import { company, socialLinks, addressLines } from '@/data/company';
+import { company, socialLinks, addressLines, telHref } from '@/data/company';
 import { services } from '@/data/services';
 import { projects } from '@/data/projects';
 import { primaryNav, toolsNav } from '@/routes/navigation';
@@ -18,7 +18,7 @@ export function Footer() {
   };
   const contactLines = [
     company.contact.email && { label: company.contact.email, href: `mailto:${company.contact.email}` },
-    company.contact.phone && { label: company.contact.phone, href: `tel:${company.contact.phone.replace(/[^\d+]/g, '')}` },
+    ...company.contact.phones.map((p) => ({ label: p, href: telHref(p) })),
   ].filter(Boolean) as { label: string; href: string }[];
 
   return (

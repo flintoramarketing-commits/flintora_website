@@ -1,3 +1,4 @@
+import { clients } from '@/data/clients';
 // Schema.org helpers. Only facts that exist in the data files are emitted; empty values are dropped.
 import { company, absoluteUrl, socialLinks, hasAddress, industries } from '@/data/company';
 import { services, type Service } from '@/data/services';
@@ -38,7 +39,8 @@ export const organizationSchema = (): Json =>
     url: absoluteUrl('/'),
     logo: { '@type': 'ImageObject', url: absoluteUrl('/logo/flintora-logo-1200.png'), width: 1200, height: 1200 },
     email: company.contact.email,
-    telephone: company.contact.phone,
+    telephone: company.contact.phone || undefined,
+    contactPoint: company.contact.phones.map((t) => ({ '@type': 'ContactPoint', telephone: t, email: company.contact.email || undefined, contactType: 'customer service', areaServed: 'IN', availableLanguage: ['English', 'Tamil'] })),
     address: hasAddress
       ? {
           '@type': 'PostalAddress',
@@ -151,4 +153,46 @@ export const personSchema = (m: TeamMember): Json =>
     worksFor: { '@id': ORG_ID },
     image: m.image ? absoluteUrl(`${m.image}.webp`) : undefined,
     sameAs: m.links?.map((l) => l.url),
+  });
+
+/** The client wall as an ItemList of organisations we've built for (only clients with published work). */
+export function clientsSchema() {
+  const list = clients.filter((c) => c.work.length > 0);
+  if (!list.length) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `${company.name} clients`,
+    itemListElement: list.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'Organization',
+        name: c.name,
+        description: c.about,
+        ...(c.url ? { url: c.url } : {}),
+        ...(c.location ? { address: { '@type': 'PostalAddress', addressLocality: c.location, addressCountry: 'IN' } } : {}),
+      },
+    })),
+  };
+}
+
+/** BlogPosting for an Insights article. */
+export const articleSchema = (a: { slug: string; heading: string; description: string; date: string; updated?: string; keywords: string[]; category: string }): Json =>
+  prune({
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${absoluteUrl(`/insights/${a.slug}`)}#article`,
+    headline: a.heading,
+    description: a.description,
+    url: absoluteUrl(`/insights/${a.slug}`),
+    mainEntityOfPage: absoluteUrl(`/insights/${a.slug}`),
+    inLanguage: 'en-IN',
+    image: absoluteUrl('/images/og/flintora-og.jpg'),
+    datePublished: a.date,
+    dateModified: a.updated ?? a.date,
+    articleSection: a.category,
+    keywords: a.keywords.join(', '),
+    author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
   });

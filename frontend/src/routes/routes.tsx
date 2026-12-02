@@ -21,6 +21,8 @@ export const routes: RouteDef[] = [
   def('/capabilities/:slug', () => import('@/pages/services/ServicePage')),
   def('/work', () => import('@/pages/portfolio/WorkPage')),
   def('/work/:slug', () => import('@/pages/case-studies/CaseStudyPage')),
+  def('/insights', () => import('@/pages/insights/InsightsPage')),
+  def('/insights/:slug', () => import('@/pages/insights/ArticlePage')),
   def('/creative-universe', () => import('@/pages/creative-universe/CreativeUniversePage')),
   def('/process', () => import('@/pages/process/ProcessPage')),
   def('/contact', () => import('@/pages/contact/ContactPage')),
@@ -36,6 +38,10 @@ export function preloadRoute(pathname: string) {
   return r.load();
 }
 
+// Article slugs come from the Markdown file names (content/articles/<slug>.md). Only the names
+// are read here, so the article text and Markdown parser stay out of the main bundle.
+const articleSlugs = Object.keys(import.meta.glob('/content/articles/*.md')).map((f) => f.split('/').pop()!.replace(/\.md$/, ''));
+
 /** Every URL that is prerendered to static HTML and listed in the sitemap. */
 export const staticPaths = [
   '/',
@@ -44,6 +50,8 @@ export const staticPaths = [
   ...services.map((s) => `/capabilities/${s.slug}`),
   '/work',
   ...projects.map((p) => `/work/${p.slug}`),
+  '/insights',
+  ...articleSlugs.map((s) => `/insights/${s}`),
   '/creative-universe',
   '/process',
   '/contact',

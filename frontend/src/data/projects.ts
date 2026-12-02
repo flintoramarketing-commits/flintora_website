@@ -125,7 +125,7 @@ export const projects: Project[] = [
         key: 'outcome',
         title: 'Outcome',
         text: [
-          'A compact identity system that FLINTORA now uses everywhere, including the website you are reading. The spark appears in the intro animation, the 3D hero, the navigation and the smallest favicon.',
+          'A compact identity system that FLINTORA now uses everywhere, including the website you’re reading. The spark appears in the intro animation, the 3D hero, the navigation and the smallest favicon.',
         ],
         visual: pdf(7, 'The identity applied to a business card, an ID badge and a sign'),
       },
@@ -216,7 +216,7 @@ export const projects: Project[] = [
         title: 'Why this study',
         text: [
           'Architecture practices often hide beautiful work inside cluttered portfolio grids. We set ourselves a question: what would a website feel like if it behaved like walking through one of their buildings?',
-          'Halden Atelier is a fictional brand created for this study. It is not a client.',
+          'Halden Atelier is a fictional brand created for this study. It isn’t a client.',
         ],
       },
       {
@@ -263,7 +263,7 @@ export const projects: Project[] = [
         title: 'Why this study',
         text: [
           'D2C food brands compete on shelves they will never stand on: a thumbnail on a phone. This study explores how a premium spice brand could stay recognisable at that size.',
-          'Kesar Coast is a fictional brand created for this study. It is not a client.',
+          'Kesar Coast is a fictional brand created for this study. It isn’t a client.',
         ],
       },
       {
@@ -311,7 +311,7 @@ export const projects: Project[] = [
         title: 'Why this study',
         text: [
           'Small service businesses lose time between tools: an enquiry arrives by email, gets copied into a spreadsheet, then into a proposal, then into an invoice. This study maps that journey and shows where automation helps.',
-          'Loop Desk is a fictional business created for this study. It is not a client.',
+          'Loop Desk is a fictional business created for this study. It isn’t a client.',
         ],
       },
       {
@@ -326,7 +326,7 @@ export const projects: Project[] = [
         key: 'development',
         title: 'The interface',
         text: [
-          'A single overview shows every live enquiry and what it is waiting for. Automation handles reminders and data entry, while people approve proposals and talk to clients.',
+          'A single overview shows every live enquiry and what it’s waiting for. Automation handles reminders and data entry, while people approve proposals and talk to clients.',
         ],
         visual: { type: 'art', art: 'loop-dashboard', alt: 'Concept dashboard listing enquiries by stage with next actions' },
       },
@@ -334,7 +334,7 @@ export const projects: Project[] = [
         key: 'outcome',
         title: 'What it shows',
         text: [
-          'Automation works best when it is invisible and humble: it removes the busywork and leaves the decisions with people.',
+          'Automation works best when it’s invisible and humble: it removes the busywork and leaves the decisions with people.',
         ],
       },
     ],

@@ -64,7 +64,7 @@ export function Hero() {
           <Lines lines={['We create', "what's", 'next.']} accent={[1, 2]} />
         </h1>
         <p className="hero-fade t-lead mt-8 max-w-[34ch] text-soft" style={{ ['--d' as string]: '0.55s' }}>
-          Creative thinking. Thoughtful design. Extraordinary digital experiences.
+          Good ideas, honest design and websites people actually enjoy using.
         </p>
         <div className="hero-fade mt-10 flex flex-wrap gap-4" style={{ ['--d' as string]: '0.7s' }}>
           <CtaLink to="/work">Explore Our Work</CtaLink>
